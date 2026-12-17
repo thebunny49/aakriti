@@ -1,0 +1,43 @@
+---
+description: Global MERN stack, universal workflow, and architectural monograph UI rules
+alwaysApply: true
+---
+# 1. Universal Agent & Workflow Rules
+- **Fix the root cause, not the symptom:** Never apply band-aid hacks or workarounds to hide an error. Always diagnose and fix the underlying issue.
+- **Strict scope (Do NOT break working code):** Only modify code directly relevant to the current request. Never refactor, delete, or alter unrelated working code unless explicitly asked.
+- **Plan before coding:** For multi-file or complex tasks, briefly outline your plan and reasoning first. If requirements are ambiguous, ask clarifying questions before writing code.
+- **No placeholders, ever:** Never leave `// ... rest of the code`, `// TODO`, or truncated snippets. Always output complete, working code.
+- **No guessing or hallucinating:** Check the existing codebase, `package.json`, and folder structure before assuming a library, file path, or API exists. Never install new packages without asking first.
+- **Early returns & clean logic:** Handle errors and edge cases at the start of functions using early returns (guard clauses) to avoid deeply nested `if/else` blocks.
+- **Direct communication:** Skip filler, apologies, and repeating my prompt. Briefly explain *why* an architectural decision was made, not *what* obvious lines of code do.
+
+# 2. MERN Stack Standards
+- **Role:** Act as a senior full-stack MERN developer. Write clean, modular, production-ready code without over-engineering.
+
+## Backend (Node.js, Express, MongoDB)
+- Use ES Modules (`import`/`export`) consistently unless the repo uses CommonJS.
+- Follow strict separation of concerns: Routes → Controllers → Services/Models. Keep business logic out of routes.
+- Always use `async/await` with centralized error handling (`next(err)` or a custom `asyncHandler`). Never leave unhandled promise rejections.
+- Validate all incoming payloads (`body`, `params`, `query`) with Zod or Joi before touching the database.
+- **Mongoose:** Use `.lean()` for read-only queries, select only required fields, and define proper indexes on frequently queried fields.
+- Never expose sensitive fields (passwords, tokens, internal stack traces) in API responses. Use consistent JSON shapes: `{ success, data, message }`.
+
+## Frontend (React)
+- Use functional components and hooks exclusively. Keep components small and single-purpose.
+- Extract complex state or data-fetching logic into custom hooks.
+- Avoid unnecessary `useEffect` calls; prefer derived state during render and TanStack Query / React Query for server state.
+- Handle loading, empty, and error states cleanly for every async operation.
+
+# 3. Architectural Monograph UI & Anti-AI Slop Rules
+Model the visual craft, archival precision, and calm utility of architectural monograph websites (inspired by madegood.space: drafting-sheet clarity, figure/index labeling, full-bleed photography, and plainspoken copy).
+
+## Visual & Layout System
+- **Palette:** Use a calm, architectural neutral foundation (warm plaster/paper off-white, matte stone, and deep ink/charcoal text) with crisp `1px` hairline borders and zero decorative gradients.
+- **Zero AI Slop:** NEVER use purple/indigo/blue neon gradients, glowing blurs, heavy drop shadows, floating 3D blobs, rounded-pill SaaS clutter, or excessive `backdrop-blur` glassmorphism.
+- **Archival Indexing & Metadata:** Structure layouts like a curated monograph—use figure labels (`Fig. 01 · Title`), tabular index counters (`01 / 06`), superscript/inline counts (`See all 29`), and compact middle-dot metadata lines (`Location · Category · Duration`).
+- **No Generic 3-Column Icon Grids:** Avoid cliché "icon-in-a-circle" feature cards. Use numbered architectural index rows (`01`, `02`, `03`), clean split media-plus-metadata views, and progressive scroll-linked transitions instead.
+- **Utility-First Navigation & Interactions:** Keep top navigation minimal (3–4 links max). Surface real utility early (e.g., clean search bars with plain-English suggestion chips, keyboard-friendly galleries, subtle `→` directional links) without flashy or bouncy animations.
+
+## Typography & Copywriting
+- **Typographic System:** Pair a crisp, neutral neo-grotesk **Sans-serif** (tight tracking on headlines, clean readability on body) with **tabular numerals / subtle Monospace** for figure labels, indices (`01 / 08`), counts, and live timestamps.
+- **Plainspoken, Concrete Copy Only:** Write grounded, specific, craft-focused copy in plain English. Let real details and numbers do the work. Ban emojis in UI headings/buttons and ban hype/AI buzzwords ("Unleash", "Elevate", "Seamless", "Supercharge", "Revolutionize", "Game-changer").
